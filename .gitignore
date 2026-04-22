@@ -1,0 +1,16 @@
+# Dependencies
+/vendor/
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Config
+/config/firebase.php
