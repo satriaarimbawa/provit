@@ -8,9 +8,12 @@ class App {
         $url = $this->parseURL();
         
         // Controller
-        if (isset($url[0]) && file_exists('../app/Controllers/' . $url[0] . '.php')) {
-            $this->controller = $url[0];
-            unset($url[0]);
+        if (isset($url[0])) {
+            $controllerName = ucfirst($url[0]);
+            if (file_exists('../app/Controllers/' . $controllerName . '.php')) {
+                $this->controller = $controllerName;
+                unset($url[0]);
+            }
         }
 
         require_once '../app/Controllers/' . $this->controller . '.php';
@@ -36,7 +39,7 @@ class App {
     public function parseURL() {
         if (isset($_GET['url'])) {
             $url = rtrim($_GET['url'], '/');
-            $url = filter_var($url, FILTER_SANITIZE_URL);
+            // Kita hapus filter_var agar karakter - dan _ aman
             $url = explode('/', $url);
             return $url;
         }

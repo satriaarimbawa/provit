@@ -26,6 +26,7 @@ class Home extends Controller {
     }
 
     public function show($id) {
+        $id = urldecode($id);
         $data['judul'] = 'Detail Proyek';
         $firebase = new Firebase();
         $pekerjaan = $firebase->get('pekerjaan/' . $id);
@@ -40,6 +41,7 @@ class Home extends Controller {
     }
 
     public function tambah_pengeluaran($id) {
+        $id = urldecode($id);
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $firebase = new Firebase();
             $pekerjaan = $firebase->get('pekerjaan/' . $id);
@@ -54,12 +56,13 @@ class Home extends Controller {
             $totalLama = isset($pekerjaan['total_pengeluaran']) ? (int)$pekerjaan['total_pengeluaran'] : 0;
             $totalBaru = $totalLama + $nominal;
             $firebase->update('pekerjaan/' . $id, ['total_pengeluaran' => $totalBaru]);
-            header('Location: ' . BASEURL . '/index.php?url=home/show/' . $id);
+            header('Location: ' . BASEURL . '/index.php?url=home/show/' . urlencode($id));
             exit;
         }
     }
 
     public function konfirmasi_pajak($id) {
+        $id = urldecode($id);
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $firebase = new Firebase();
             $dataUpdate = [
@@ -68,8 +71,16 @@ class Home extends Controller {
                 'pajak_dikonfirmasi' => true
             ];
             $firebase->update('pekerjaan/' . $id, $dataUpdate);
-            header('Location: ' . BASEURL . '/index.php?url=home/show/' . $id);
+            header('Location: ' . BASEURL . '/home/show/' . urlencode($id));
             exit;
         }
     }
-}
+
+    public function hapus($id) {
+        $id = urldecode($id);
+        $firebase = new Firebase();
+        $firebase->delete('pekerjaan/' . $id);
+        header('Location: ' . BASEURL . '/home/index');
+        exit;
+    }
+    }

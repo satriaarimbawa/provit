@@ -5,9 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $data['judul']; ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <style>
         .currency-input { font-weight: bold; border: 1px solid #ced4da !important; padding: 5px 10px !important; border-radius: 5px !important; background: white !important; }
         .currency-input[readonly] { border: none !important; background: transparent !important; padding: 0 !important; cursor: default; }
+        /* Fix for potential click issues on mobile */
+        .btn, a {
+            touch-action: manipulation;
+        }
     </style>
 </head>
 <body class="bg-light">
@@ -24,7 +29,7 @@
 <div class="container py-5">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="<?= BASEURL; ?>/index.php?url=home/index" class="text-decoration-none">Daftar Pekerjaan</a></li>
+        <li class="breadcrumb-item"><a href="<?= BASEURL; ?>/home/index" class="text-decoration-none">Daftar Pekerjaan</a></li>
         <li class="breadcrumb-item active" aria-current="page">Detail Proyek</li>
       </ol>
     </nav>
@@ -82,8 +87,12 @@
                         <div class="row mb-3">
                             <div class="col-sm-4"></div>
                             <div class="col-sm-8">
-                                <button type="submit" class="btn btn-warning btn-sm fw-bold">Konfirmasi Pajak & Profit</button>
-                                <a href="<?= BASEURL; ?>/index.php?url=export/preview/<?= $data['id']; ?>" target="_blank" class="btn btn-outline-primary btn-sm ms-2">Preview Report</a>
+                                <button type="submit" class="btn btn-warning btn-sm fw-bold">
+                                    <i class="bi bi-check-circle"></i> Konfirmasi Pajak & Profit
+                                </button>
+                                <a href="<?= BASEURL; ?>/index.php?url=export/preview/<?= $data['id']; ?>" target="_blank" class="btn btn-outline-primary btn-sm ms-md-2 mt-2 mt-md-0">
+                                    <i class="bi bi-eye"></i> Preview Report
+                                </a>
                                 <p class="small text-muted mt-1">Angka di atas bisa diubah manual jika Non-PPN.</p>
                             </div>
                         </div>
@@ -91,7 +100,9 @@
                         <div class="row mb-3">
                             <div class="col-sm-4"></div>
                             <div class="col-sm-8">
-                                <a href="<?= BASEURL; ?>/index.php?url=export/preview/<?= $data['id']; ?>" target="_blank" class="btn btn-outline-primary btn-sm">Preview Report</a>
+                                <a href="<?= BASEURL; ?>/index.php?url=export/preview/<?= $data['id']; ?>" target="_blank" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-eye"></i> Preview Report
+                                </a>
                             </div>
                         </div>
                         <?php endif; ?>

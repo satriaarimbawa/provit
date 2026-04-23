@@ -1,6 +1,9 @@
-Options -Multiviews
-
+Options -MultiViews
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-d
+
+# Jika file fisik ada (gambar, css, js), langsung layani
 RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Sisanya, arahkan ke index.php lewat parameter url
 RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]

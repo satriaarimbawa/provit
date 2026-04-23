@@ -178,6 +178,7 @@ class Export extends Controller {
     }
 
     public function excel($id) {
+        $id = urldecode($id);
         $result = $this->buildSpreadsheet($id);
         if(!$result) exit;
         list($spreadsheet, $kode) = $result;
@@ -190,11 +191,12 @@ class Export extends Controller {
     }
 
     public function preview($id) {
+        $id = urldecode($id);
         $result = $this->buildSpreadsheet($id);
         if(!$result) exit;
         list($spreadsheet, $kode) = $result;
         $writer = new Html($spreadsheet);
-        echo "<html><head><title>Preview Excel - $kode</title><link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'><style>body { background: #f4f4f4; padding: 20px; }.spreadsheet-container { background: white; padding: 40px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; min-width: 800px; }table { border-collapse: collapse; width: 100%; }</style></head><body><div class='container text-center mb-4'><h2>Preview Laporan Excel</h2><a href='javascript:window.close()' class='btn btn-secondary me-2'>Tutup Preview</a><a href='" . BASEURL . "/index.php?url=export/excel/$id' class='btn btn-success'>Unduh Excel Sekarang</a></div><div class='text-center'><div class='spreadsheet-container'>";
+        echo "<html><head><title>Preview Excel - $kode</title><link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'><style>body { background: #f4f4f4; padding: 20px; }.spreadsheet-container { background: white; padding: 40px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; min-width: 800px; }table { border-collapse: collapse; width: 100%; }</style></head><body><div class='container text-center mb-4'><h2>Preview Laporan Excel</h2><a href='javascript:window.close()' class='btn btn-secondary me-2'>Tutup Preview</a><a href='" . BASEURL . "/index.php?url=export/excel/" . urlencode($id) . "' class='btn btn-success'>Unduh Excel Sekarang</a></div><div class='text-center'><div class='spreadsheet-container'>";
         $writer->save('php://output');
         echo "</div></div></body></html>";
         exit;

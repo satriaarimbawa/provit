@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistem Penghitungan Profit</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        @media (max-width: 768px) {
+            .btn-action {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.75rem;
+            }
+            .table-responsive {
+                border: 0;
+            }
+        }
+        /* Fix for potential click issues on mobile */
+        .btn, a {
+            touch-action: manipulation;
+        }
+    </style>
 </head>
 <body class="bg-light">
 
@@ -57,7 +73,7 @@
                             <th>Nama Proyek</th>
                             <th class="d-none d-md-table-cell">Budget Usage</th>
                             <th class="d-none d-md-table-cell">Profit</th>
-                            <th>Aksi</th>
+                            <th style="min-width: 120px;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -84,13 +100,16 @@
                                 </div>
                             </td>
                             <td class="d-none d-md-table-cell">Rp <?= number_format($profit, 0, ',', '.') ?></td>
-                            <td>
+                            <td class="text-nowrap">
                                 <div class="d-flex gap-1">
-                                    <a href="<?= BASEURL; ?>/index.php?url=home/show/<?= $id ?>" class="btn btn-sm btn-info text-white px-3">
-                                        <i class="bi bi-eye"></i> Show
+                                    <a href="<?= BASEURL; ?>/home/show/<?= urlencode($id) ?>" class="btn btn-info btn-sm text-white" title="Detail">
+                                        <i class="bi bi-eye"></i> <span class="d-none d-md-inline">Detail</span>
                                     </a>
-                                    <a href="<?= BASEURL; ?>/index.php?url=export/excel/<?= $id ?>" class="btn btn-sm btn-outline-success">
-                                        Excel
+                                    <a href="<?= BASEURL; ?>/export/excel/<?= urlencode($id) ?>" class="btn btn-outline-success btn-sm" title="Export Excel">
+                                        <i class="bi bi-file-earmark-excel"></i> <span class="d-none d-md-inline">Excel</span>
+                                    </a>
+                                    <a href="<?= BASEURL; ?>/home/hapus/<?= urlencode($id) ?>" class="btn btn-outline-danger btn-sm" title="Hapus" onclick="return confirm('Apakah Anda yakin ingin menghapus proyek ini? Seluruh data transaksi juga akan terhapus.')">
+                                        <i class="bi bi-trash"></i>
                                     </a>
                                 </div>
                             </td>
